@@ -15,6 +15,7 @@ const Usuarios = sequelize.define('Usuarios', {
     sobrenome: { type: DataTypes.STRING, allowNull: false },
     idade: { type: DataTypes.INTEGER, allowNull: false },
     email: { type: DataTypes.STRING, allowNull: false },
+    outro: { type: DataTypes.STRING, allowNull: false, defaultValue: 'Não informado' },
     telefone: { type: DataTypes.STRING, allowNull: false }
 })
 
@@ -27,8 +28,8 @@ const port = 5000
 // CADASTRAR UM NOVO USUÁRIO.
 api.post('/usuarios', async (req, res) => {
     try {
-        const { nome, sobrenome, idade, email, telefone } = req.body
-        await Usuarios.create({ nome, sobrenome, idade, email, telefone })
+        const { nome, sobrenome, idade, email, outro, telefone } = req.body
+        await Usuarios.create({ nome, sobrenome, idade, email, outro, telefone })
         res.status(201).json({ mensagem: 'Usuário cadastrado com sucessso!' })
     } catch (erro) {
         res.status(400).json({ mensagem: 'Erro ao cadastrar usuário.' })
@@ -46,7 +47,7 @@ api.get('/usuarios', async (req, res) => {
 })
 
 // INICIARNDO O SERVIDOR E CONECTANDO AO BANCO DE DADOS.
-sequelize.sync().then(() => {
+sequelize.sync({ alter: true }).then(() => {
     api.listen(port, () => {
         console.log(`Servidor rodando em http://localhost:${port}`)
         console.log('Banco de dados conectado!')

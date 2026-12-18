@@ -7,6 +7,7 @@ export default function CadastrarPage() {
   const [sobrenome, setSobrenome] = useState('')
   const [idade, setIdade] = useState('')
   const [email, setEmail] = useState('')
+  const [outro, setOutro] = useState('')
   const [telefone, setTelefone] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
@@ -17,11 +18,12 @@ export default function CadastrarPage() {
     setErro('')
 
     try {
-      await api.post('/usuarios', { nome, sobrenome, idade, email, telefone })
+      await api.post('/usuarios', { nome, sobrenome, idade, email, outro, telefone })
       setNome('')
       setSobrenome('')
       setIdade('')
       setEmail('')
+      setOutro('')
       setTelefone('')
       setMensagem('Usuário cadastrado com sucesso.')
     } catch (error) {
@@ -77,6 +79,16 @@ export default function CadastrarPage() {
           required
           type='email'
           value={email}
+        />
+
+        <label htmlFor='outr'>Outro</label>
+        <input
+          id='outro'
+          onChange={event => setOutro(event.target.value)}
+          placeholder='outro'
+          required
+          type='outro'
+          value={outro}
         />
 
         <label htmlFor='telefone'>Telefone</label>
